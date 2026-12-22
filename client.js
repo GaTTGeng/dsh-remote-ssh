@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-remote-ssh',
+  id: 'dsh-remote-ssh',
   factory(require) {
     const React = require('react')
     const { useCallback, useEffect, useRef, useState } = React
@@ -2591,7 +2591,7 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => {
         const style = document.createElement('style')
-        style.dataset.plugin = '@local/dsh-remote-ssh'
+        style.dataset.plugin = 'dsh-remote-ssh'
         style.dataset.pluginCss = 'remote-ssh/page.css'
         style.textContent = CSS
         document.head.appendChild(style)

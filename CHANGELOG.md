@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. This project uses
 semantic versioning for the plugin bundle.
 
+## 0.8.3
+
+- Fix Web client loading by registering the module as `dsh-remote-ssh`, matching
+  the bundle package name, instead of the former `@local/dsh-remote-ssh` name.
+- Add a regression test that checks the client module registration against the
+  package manifest.
+- GitHub installation target: `github:GaTTGeng/dsh-remote-ssh#v0.8.3`.
+
 ## 0.8.1
 
 - Renamed the bundle package from `@local/dsh-remote-ssh` to `dsh-remote-ssh`

@@ -1,6 +1,6 @@
 {
   "name": "dsh-remote-ssh",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "private": false,
   "type": "module",
   "description": "Remote SSH management plugin for DeepSeek Harness: multi-host groups, shared notes, credential-backed authentication, Sangfor bastion PTY transport, and agent tools.",

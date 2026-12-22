@@ -30,7 +30,7 @@ pnpm install
 这是 DSH 的 GitHub 在线 bundle（包名 `dsh-remote-ssh`）。在 DSH Web 的 Plugin Manager 中安装：
 
 ```text
-github:GaTTGeng/dsh-remote-ssh#v0.8.2
+github:GaTTGeng/dsh-remote-ssh#v0.8.3
 ```
 
 也可以 clone 仓库、`pnpm install` 后，把本地目录作为 bundle 安装（bundle patch 为 `cordis.patch.yml`）。

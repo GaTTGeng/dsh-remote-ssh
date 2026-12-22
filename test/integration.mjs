@@ -4,10 +4,24 @@ import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promis
 import { Readable } from 'node:stream'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import ssh2 from 'ssh2'
 import { connect, execCommand, testConnection, closeClient, SshError } from '../ssh-client.js'
 
 const { Server } = ssh2
+
+async function runClientRegistrationTest() {
+  const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
+  const source = await readFile(new URL('../client.js', import.meta.url), 'utf8')
+  const modules = []
+  runInNewContext(source, {
+    window: { __ModuleLoader__: { load(module) { modules.push(module) } } },
+  })
+  assert.equal(modules.length, 1)
+  assert.equal(modules[0].id, manifest.name)
+  assert.equal(typeof modules[0].factory, 'function')
+  console.log('ok: client module registers under the manifest package name')
+}
 
 function makeHostKey() {
   return generateKeyPairSync('rsa', {
@@ -994,6 +1008,7 @@ function createCredentialMock() {
 const testHome = await mkdtemp(join(tmpdir(), 'dsh-remote-ssh-test-'))
 process.env.DSH_HOME = testHome
 try {
+  await runClientRegistrationTest()
   await runMigrationTests(testHome)
   await runSshTests()
   await runApiTests()
